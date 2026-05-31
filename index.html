@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>For Victor, Khalifah Okomi</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #070707;
+      --dark: #111111;
+      --gold: #d4af37;
+      --light-gold: #ffeaa7;
+      --cream: #fff8e7;
+      --pink: #ffd6e8;
+      --white: #ffffff;
+      --soft-white: rgba(255, 255, 255, 0.78);
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(212, 175, 55, 0.45);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      --radius: 26px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(212, 175, 55, 0.25), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 214, 232, 0.14), transparent 35%),
+        var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .love-website {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 1.4rem;
+      color: var(--gold);
+      opacity: 0.55;
+      animation: floatUp 7s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.7;
+      }
+
+      to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-page {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .welcome-card,
+    .glass-card {
+      background:
+        linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(255, 255, 255, 0.06)),
+        var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .welcome-card {
+      width: min(100%, 720px);
+      padding: 2rem;
+    }
+
+    .small-title,
+    .section-label {
+      color: var(--light-gold);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 10vw, 5.8rem);
+      line-height: 1.05;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      text-shadow: 0 0 24px rgba(212, 175, 55, 0.3);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 7vw, 4rem);
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    h3 {
+      color: var(--light-gold);
+      margin-bottom: 0.7rem;
+    }
+
+    p {
+      color: var(--soft-white);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    .welcome-message {
+      margin-bottom: 2rem;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .primary-button,
+    .nav-button,
+    .music-button,
+    .kiss-button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: 0.3s ease;
+    }
+
+    .primary-button,
+    .kiss-button {
+      background: linear-gradient(135deg, var(--gold), var(--light-gold));
+      color: var(--black);
+      padding: 0.95rem 1.4rem;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.3);
+    }
+
+    .primary-button:hover,
+    .kiss-button:hover,
+    .nav-button:hover,
+    .music-button:hover {
+      transform: translateY(-3px);
+    }
+
+    .site-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 0.9rem 1rem;
+      background: rgba(7, 7, 7, 0.9);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(16px);
+    }
+
+    .site-header.visible {
+      display: block;
+    }
+
+    .header-content {
+      width: min(100%, 1100px);
+      margin: 0 auto;
+    }
+
+    .site-header h2 {
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .page-navigation {
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding-bottom: 0.3rem;
+    }
+
+    .nav-button {
+      flex: 0 0 auto;
+      padding: 0.7rem 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .nav-button.active-nav,
+    .nav-button:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .content-page {
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .page-content {
+      width: min(100%, 980px);
+      padding: 1.2rem;
+    }
+
+    .glass-card {
+      padding: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    .typed-letter {
+      min-height: 360px;
+      white-space: pre-line;
+    }
+
+    .typing-cursor::after {
+      content: "|";
+      color: var(--gold);
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .memory-timeline {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .memory-card {
+      padding: 1.2rem;
+      transition: 0.3s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--light-gold);
+    }
+
+    .heart-memory-area {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .heart-box {
+      min-height: 95px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: var(--black);
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      border-radius: 24px;
+      transition: 0.3s ease;
+    }
+
+    .heart-box:hover {
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    .heart-box:nth-child(5) {
+      grid-column: 1 / -1;
+    }
+
+    .video-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .video-card {
+      padding: 1rem;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 18px;
+      background: #000;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .video-note {
+      font-size: 0.9rem;
+      margin-top: 0.7rem;
+      color: var(--light-gold);
+    }
+
+    .reason-card {
+      text-align: center;
+    }
+
+    #reasonText {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.08rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .kiss-area {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .kiss-output {
+      margin-top: 1rem;
+      min-height: 42px;
+      color: var(--pink);
+      font-weight: bold;
+    }
+
+    .music-button {
+      display: none;
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 30;
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.8rem 1rem;
+      font-weight: bold;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .music-button.visible {
+      display: block;
+    }
+
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .popup-overlay.visible {
+      display: flex;
+    }
+
+    .popup-card {
+      width: min(100%, 480px);
+      padding: 1.7rem;
+      text-align: center;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(255, 255, 255, 0.08)),
+        var(--dark);
+      box-shadow: var(--shadow);
+      animation: popIn 0.35s ease forwards;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .surprise-big {
+      font-size: clamp(2.4rem, 10vw, 5rem);
+      color: var(--gold);
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    @media (min-width: 700px) {
+      .page {
+        padding: 3rem 2rem;
+      }
+
+      .welcome-card {
+        padding: 3rem;
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .site-header h2 {
+        text-align: left;
+        margin-bottom: 0;
+      }
+
+      .memory-timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .heart-memory-area {
+        width: min(100%, 620px);
+        margin-left: auto;
+        margin-right: auto;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .heart-box:nth-child(1) {
+        grid-column: 1 / 2;
+      }
+
+      .heart-box:nth-child(2) {
+        grid-column: 3 / 4;
+      }
+
+      .heart-box:nth-child(3) {
+        grid-column: 1 / 2;
+      }
+
+      .heart-box:nth-child(4) {
+        grid-column: 3 / 4;
+      }
+
+      .heart-box:nth-child(5) {
+        grid-column: 2 / 3;
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .video-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="love-website" id="loveWebsite">
+
+    <!-- Real music file goes here.
+         Rename your music to love-song.mp3 and keep it in the same folder as this HTML file. -->
+    <audio id="loveSong" loop>
+      <source src="love-song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <section class="page welcome-page active" id="welcomePage">
+      <div class="welcome-card">
+        <p class="small-title">A special love note from Ayobami</p>
+        <h1>For Victor, Khalifah Okomi ❤️</h1>
+        <p class="welcome-message">
+          I made this little love space just for you, because you mean so much to me.
+        </p>
+        <button class="primary-button" id="openHeartButton" type="button">
+          Open My Heart
+        </button>
+      </div>
+    </section>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-content">
+        <h2>Ayobami & Victor</h2>
+
+        <nav class="page-navigation">
+          <button class="nav-button" type="button" data-page="loveLetterPage">Love Letter</button>
+          <button class="nav-button" type="button" data-page="memoriesPage">Memories</button>
+          <button class="nav-button" type="button" data-page="videosPage">Videos</button>
+          <button class="nav-button" type="button" data-page="reasonsPage">Reasons</button>
+          <button class="nav-button" type="button" data-page="surprisePage">Surprise</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="page content-page" id="loveLetterPage">
+      <div class="page-content">
+        <p class="section-label">My Love Letter</p>
+        <h2>To Victor, Khalifah Okomi 💛</h2>
+
+        <article class="glass-card">
+          <p class="typed-letter typing-cursor" id="typedLetter"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page content-page" id="memoriesPage">
+      <div class="page-content">
+        <p class="section-label">Our Memories</p>
+        <h2>Moments I Will Always Remember ✨</h2>
+
+        <div class="memory-timeline">
+          <article class="glass-card memory-card">
+            <h3>Spending Time Together At Home</h3>
+            <p>Those calm moments at home mean so much to me. Just being with you makes everything feel better.</p>
+          </article>
+
+          <article class="glass-card memory-card">
+            <h3>Going Out Clubbing</h3>
+            <p>I love the fun, the laughter, the energy, and the way we create sweet memories together.</p>
+          </article>
+
+          <article class="glass-card memory-card">
+            <h3>Visiting Families</h3>
+            <p>Visiting families together reminds me that what we have is special, real, and meaningful.</p>
+          </article>
+
+          <article class="glass-card memory-card">
+            <h3>One Year Of Love</h3>
+            <p>One year with you has been full of love, care, growth, laughter, and unforgettable memories.</p>
+          </article>
+        </div>
+
+        <div class="heart-memory-area">
+          <div class="heart-box">Our Love</div>
+          <div class="heart-box">Our Laughs</div>
+          <div class="heart-box">Our Peace</div>
+          <div class="heart-box">Our Growth</div>
+          <div class="heart-box">Our Bond</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page content-page" id="videosPage">
+      <div class="page-content">
+        <p class="section-label">Video Moments</p>
+        <h2>Our Little Movie Moments 🎥</h2>
+
+       
+
+        <div class="video-grid">
+          <article class="glass-card video-card">
+            <video controls>
+              <source src="video1.mp4" type="video/mp4" />
+              Your browser does not support video.
+            </video>
+            <p class="video-note">Video 1: Our sweet moment</p>
+          </article>
+
+          <article class="glass-card video-card">
+            <video controls>
+              <source src="video2.mp4" type="video/mp4" />
+              Your browser does not support video.
+            </video>
+            <p class="video-note">Video 2: A memory I love</p>
+          </article>
+
+          <article class="glass-card video-card">
+            <video controls>
+              <source src="video3.mp4" type="video/mp4" />
+              Your browser does not support video.
+            </video>
+            <p class="video-note">Video 3: Us being us</p>
+          </article>
+
+          <article class="glass-card video-card">
+            <video controls>
+              <source src="video4.mp4" type="video/mp4" />
+              Your browser does not support video.
+            </video>
+            <p class="video-note">Video 4: My favorite person</p>
+          </article>
+
+          <article class="glass-card video-card">
+            <video controls>
+              <source src="video5.mp4" type="video/mp4" />
+              Your browser does not support video.
+            </video>
+            <p class="video-note">Video 5: More of our love</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page content-page" id="reasonsPage">
+      <div class="page-content">
+        <p class="section-label">Reasons I Love You</p>
+        <h2>Tap To See Why I Love You 💕</h2>
+
+        <div class="glass-card reason-card">
+          <p id="reasonText">
+            Tap the button below and let me remind you why you are so special to me.
+          </p>
+
+          <button class="primary-button" id="showReasonButton" type="button">
+            Show Me A Reason
+          </button>
+        </div>
+
+        <div class="kiss-area glass-card">
+          <h3>Kiss Button For You 😘</h3>
+          <p>Tap this whenever you want a small kiss from me.</p>
+
+          <button class="kiss-button" id="kissButton" type="button">
+            Send Me A Kiss
+          </button>
+
+          <p class="kiss-output" id="kissOutput"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page content-page" id="surprisePage">
+      <div class="page-content">
+        <p class="section-label">Final Surprise</p>
+        <h2>One More Thing, My Love 🥹</h2>
+
+        <article class="glass-card">
+          <p>
+            Victor, Okomi, thank you for loving me the way you do.
+            Thank you for caring, understanding me, encouraging me, investing in me,
+            and giving me your attention.
+          </p>
+
+          <p>
+            I pray our love keeps growing stronger. I pray we keep choosing each other,
+            loving each other, and building beautiful memories together.
+          </p>
+
+          <p class="surprise-big">I love you endlessly 💛</p>
+
+          <button class="primary-button" id="lovePopupButton" type="button">
+            Tap For A Love Note
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <button class="music-button" id="musicButton" type="button">
+      Play Our Love Song 🎵
+    </button>
+
+    <div class="popup-overlay" id="popupOverlay" aria-hidden="true">
+      <div class="popup-card" role="dialog">
+        <h2>My Sweet Victor 💛</h2>
+        <p>
+          You are loved more than words can explain.
+          You are my person, my joy, my safe place, and Okomi.
+        </p>
+        <button class="primary-button" id="closePopupButton" type="button">
+          Close
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const pages = document.querySelectorAll(".page");
+      const navButtons = document.querySelectorAll(".nav-button");
+
+      const openHeartButton = document.getElementById("openHeartButton");
+      const siteHeader = document.getElementById("siteHeader");
+      const musicButton = document.getElementById("musicButton");
+      const loveSong = document.getElementById("loveSong");
+
+      const typedLetter = document.getElementById("typedLetter");
+
+      const reasonText = document.getElementById("reasonText");
+      const showReasonButton = document.getElementById("showReasonButton");
+
+      const kissButton = document.getElementById("kissButton");
+      const kissOutput = document.getElementById("kissOutput");
+
+      const lovePopupButton = document.getElementById("lovePopupButton");
+      const popupOverlay = document.getElementById("popupOverlay");
+      const closePopupButton = document.getElementById("closePopupButton");
+
+      if (!pages.length || !openHeartButton || !siteHeader) {
+        console.error("Some important elements are missing.");
+        return;
+      }
+
+      const loveLetter = `My love,
+
+I just want you to know how much you mean to me.
+
+You are not just my boyfriend. You are my peace, my happiness, my safe place, and one of the sweetest blessings in my life.
+
+I honestly cannot do without you. Your love has become so special to me. The way you care about me, understand me, encourage me, and give me attention makes me feel deeply loved.
+
+Thank you for pushing me to do better. Thank you for investing in me, believing in me, and always showing me love in your own beautiful way.
+
+You spoil me with love, care, attention, and money, but what touches me most is how you make me feel valued.
+
+Victor, Okomi, I love how truthful you are. I love how caring you are. I love how you make ordinary moments feel special.
+
+One year with you has given me memories I will always keep close to my heart.
+
+I love you so much, and I pray our love keeps growing stronger, sweeter, and more beautiful every day.
+
+From Ayobami ❤️`;
+
+      const loveReasons = [
+        "I love you because you are so loving to me. 💛",
+        "I love you because you care about me in a way that makes me feel safe. 🥹",
+        "I love you because you are truthful, and that means a lot to me. ✨",
+        "I love you because you spoil me with love, attention, care, and money. 😍",
+        "I love you because you understand me, even when I do not have all the words. 💕",
+        "I love you because you encourage me to do better and become better. 🌹",
+        "I love you because you invest in me and believe in my growth. 💫",
+        "I love you because your attention makes me feel special and chosen. ❤️"
+      ];
+
+      const kisses = [
+        "Mwahhh 😘",
+        "A big kiss for Okomi 💋",
+        "Sending you love and kisses ❤️",
+        "Come and collect your kiss jor 😍",
+        "One kiss is not enough for you 😘😘😘"
+      ];
+
+      let currentReasonIndex = 0;
+      let currentKissIndex = 0;
+      let musicIsPlaying = false;
+      let hasTypedLetter = false;
+
+      const showPage = (pageId) => {
+        try {
+          pages.forEach((page) => page.classList.remove("active"));
+
+          const selectedPage = document.getElementById(pageId);
+
+          if (!selectedPage) {
+            throw new Error(`Page with ID "${pageId}" was not found.`);
+          }
+
+          selectedPage.classList.add("active");
+
+          navButtons.forEach((button) => {
+            button.classList.toggle(
+              "active-nav",
+              button.getAttribute("data-page") === pageId
+            );
+          });
+
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+
+          if (pageId === "loveLetterPage" && !hasTypedLetter) {
+            typeLoveLetter();
+            hasTypedLetter = true;
+          }
+        } catch (error) {
+          console.error("Page switching error:", error.message);
+        }
+      };
+
+      const typeLoveLetter = () => {
+        let index = 0;
+        typedLetter.textContent = "";
+
+        const typeNextCharacter = () => {
+          if (index < loveLetter.length) {
+            typedLetter.textContent += loveLetter.charAt(index);
+            index++;
+            setTimeout(typeNextCharacter, 25);
+          } else {
+            typedLetter.classList.remove("typing-cursor");
+          }
+        };
+
+        typeNextCharacter();
+      };
+
+      const createFloatingHeart = () => {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = Math.random() > 0.5 ? "💛" : "💕";
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.animationDuration = `${5 + Math.random() * 4}s`;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 9000);
+      };
+
+      setInterval(createFloatingHeart, 900);
+
+      openHeartButton.addEventListener("click", async () => {
+  siteHeader.classList.add("visible");
+  musicButton.classList.add("visible");
+  showPage("loveLetterPage");
+
+  try {
+    await loveSong.play();
+    musicIsPlaying = true;
+    musicButton.textContent = "Pause Our Love Song 💛";
+  } catch (error) {
+    musicButton.textContent = "Play Our Love Song 🎵";
+    console.log("Music could not autoplay:", error);
+  }
+});
+
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const pageId = button.getAttribute("data-page");
+          showPage(pageId);
+        });
+      });
+
+      showReasonButton.addEventListener("click", () => {
+        reasonText.textContent = loveReasons[currentReasonIndex];
+
+        currentReasonIndex++;
+
+        if (currentReasonIndex >= loveReasons.length) {
+          currentReasonIndex = 0;
+          showReasonButton.textContent = "Start Again 💛";
+        } else {
+          showReasonButton.textContent = "Show Me Another Reason";
+        }
+      });
+
+      kissButton.addEventListener("click", () => {
+        kissOutput.textContent = kisses[currentKissIndex];
+
+        currentKissIndex++;
+
+        if (currentKissIndex >= kisses.length) {
+          currentKissIndex = 0;
+        }
+      });
+
+      musicButton.addEventListener("click", async () => {
+        try {
+          if (!musicIsPlaying) {
+            await loveSong.play();
+            musicIsPlaying = true;
+            musicButton.textContent = "Pause Our Love Song 💛";
+          } else {
+            loveSong.pause();
+            musicIsPlaying = false;
+            musicButton.textContent = "Play Our Love Song 🎵";
+          }
+        } catch (error) {
+          alert("Music could not play yet. Make sure your music file is named love-song.mp3 and saved in the same folder as this website.");
+          console.error("Music error:", error);
+        }
+      });
+
+      lovePopupButton.addEventListener("click", () => {
+        popupOverlay.classList.add("visible");
+        popupOverlay.setAttribute("aria-hidden", "false");
+      });
+
+      closePopupButton.addEventListener("click", () => {
+        popupOverlay.classList.remove("visible");
+        popupOverlay.setAttribute("aria-hidden", "true");
+      });
+
+      popupOverlay.addEventListener("click", (event) => {
+        if (event.target === popupOverlay) {
+          popupOverlay.classList.remove("visible");
+          popupOverlay.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && popupOverlay.classList.contains("visible")) {
+          popupOverlay.classList.remove("visible");
+          popupOverlay.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
